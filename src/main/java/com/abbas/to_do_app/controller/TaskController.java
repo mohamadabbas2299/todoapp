@@ -46,7 +46,7 @@ public class TaskController {
             task.setDescription(taskDetails.getDescription());
             task.setCompleted(taskDetails.isCompleted());
             Task updatedTask = taskService.saveTask(task);
-            return ResponseEntity.ok(updatedTask);
+            return new ResponseEntity<>(updatedTask, HttpStatus.ACCEPTED);
         } else {
             return ResponseEntity.notFound().build();
         }
